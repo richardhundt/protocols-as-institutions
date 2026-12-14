@@ -35,7 +35,7 @@ import time
 import traceback
 from typing import Any
 
-from . import files, look_ins, rounds, stand_in
+from . import files, look_ins, openai_sdk, rounds, stand_in
 from .client import Client, as_json
 from .seat import Seat
 from .tools import api_tools
@@ -55,6 +55,7 @@ NOT_COMPARED = (
     "stream_retries",
     "timeout_s",
     "allow_changed_settings",
+    "api_key",
 )
 
 
@@ -81,6 +82,22 @@ def _parser(glue: Any, command: str) -> argparse.ArgumentParser:
             "the API id of the model to call; with run, also stand-in:NAME for scripted assistants "
             "(an unknown NAME prints the names there are)"
         ),
+    )
+    p.add_argument(
+        "--base-url",
+        default=None,
+        help="OpenAI-compatible /v1 base URL (e.g. http://host:8000/v1); omit for Anthropic SDK",
+    )
+    p.add_argument(
+        "--api-key",
+        default=None,
+        help="Optional bearer token for --base-url (defaults to OPENAI_API_KEY or 'none')",
+    )
+    p.add_argument(
+        "--temperature",
+        type=float,
+        default=None,
+        help="Sampling temperature when using --base-url (defaults to server default if omitted)",
     )
     p.add_argument(
         "--out",
@@ -400,4 +417,12 @@ def main(
         if name not in policies:
             raise SystemExit(f"no stand-in named {name!r}; one of: " + ", ".join(sorted(policies)))
         sdk = stand_in.StandIn(policies[name], keep_bodies=False)
+    elif getattr(args, "base_url", None):
+        timeout_s = args.timeout_s if args.timeout_s is not None else 300.0
+        sdk = openai_sdk.OpenAICompatSDK(
+            args.base_url,
+            api_key=args.api_key,
+            timeout_s=timeout_s,
+            temperature=args.temperature,
+        )
     return asyncio.run(_run(glue, args, sdk, extra_body))

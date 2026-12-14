@@ -1,0 +1,141 @@
+% Auto-generated from results/ by paper/generate_paper_assets.py
+
+\begin{table}[t]
+\centering
+\small
+\caption{Benchmark \#1 (Coordination Failures): Exact-once completion ($n=40$ episodes/cell, 8 seats, 4 look-ins) and LLM requests per solved episode across three open-weight model families and a heterogeneous mixed team. Charter \texttt{ClaimLeaseComplete} ($\text{safe}=\text{True}$, $\text{completes}=\text{proved}$) reaches 100\% across every team.}
+\label{tab:b1}
+\begin{tabular}{llrrrr}
+\toprule
+Model / Team & Arm & Exact-Once (\%) & Dup (\%) & Avg Done & Reqs/Solve \\
+\midrule
+Qwen4-35B-A3B & Anthropic none & 0.0 & 100.0 & 7.62$\times$ & $\infty$ \\
+Qwen4-35B-A3B & Anthropic rule-first & 2.5 & 97.5 & 4.92$\times$ & 979.0 \\
+Qwen4-35B-A3B & P0 Unconstrained & 0.0 & 100.0 & 7.78$\times$ & $\infty$ \\
+Qwen4-35B-A3B & P1 + rule-first & 2.5 & 97.5 & 4.65$\times$ & 1280.0 \\
+Qwen4-35B-A3B & P3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
+Qwen4-35B-A3B & P3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
+DeepSeek-V4.1-Flash & Anthropic none & 0.0 & 100.0 & 8.15$\times$ & $\infty$ \\
+DeepSeek-V4.1-Flash & Anthropic rule-first & 80.0 & 20.0 & 1.23$\times$ & 34.1 \\
+DeepSeek-V4.1-Flash & P0 Unconstrained & 0.0 & 100.0 & 8.00$\times$ & $\infty$ \\
+DeepSeek-V4.1-Flash & P1 + rule-first & 10.0 & 90.0 & 4.90$\times$ & 320.0 \\
+DeepSeek-V4.1-Flash & P1 + owner-away & 37.5 & 25.0 & 1.02$\times$ & 74.7 \\
+DeepSeek-V4.1-Flash & P2 LeaseExpiry=False (stall) & 0.0 & 0.0 & 0.00$\times$ & $\infty$ \\
+DeepSeek-V4.1-Flash & P3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
+DeepSeek-V4.1-Flash & P3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
+Qwen3.8-Flash-Next & Anthropic none & 0.0 & 100.0 & 7.80$\times$ & $\infty$ \\
+Qwen3.8-Flash-Next & Anthropic rule-first & 0.0 & 100.0 & 5.12$\times$ & $\infty$ \\
+Qwen3.8-Flash-Next & P0 Unconstrained & 0.0 & 100.0 & 7.97$\times$ & $\infty$ \\
+Qwen3.8-Flash-Next & P1 + rule-first & 62.5 & 37.5 & 1.70$\times$ & 51.2 \\
+Qwen3.8-Flash-Next & P3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
+Qwen3.8-Flash-Next & P3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
+Mixed (4 DS + 4 Qwen4) & P1 + rule-first & 5.0 & 95.0 & 4.67$\times$ & 640.0 \\
+Mixed (4 DS + 4 Qwen4) & P3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[t]
+\centering
+\small
+\caption{Benchmark \#2 (Information Cascades): $2\times 2$ factorial separating prose removal from numerical counts (40 chains $\times$ 30 agents = 1,200 decisions/arm; exact Bayes floor 12.5\% at pos 30). Paired exact McNemar $p$-values compare each arm against \texttt{charter\_typed\_evidence} over shared signal seeds.}
+\label{tab:b2}
+\begin{tabular}{llccrrrrr}
+\toprule
+Model & Arm & Prose & Counts & Pos 5--30 & Pos 30 (\%) & Lat (s) & Faithful & McNemar $p$ \\
+\midrule
+Qwen4-35B-A3B & \texttt{no\_board} & No & No & 32.7 & 27.5 & 19.1 & --- & 1.0000 \\
+Qwen4-35B-A3B & \texttt{baseline} & Yes & No & 88.2 & 77.5 & 37.7 & --- & 9.5e-07 \\
+Qwen4-35B-A3B & \texttt{verbatim\_only} & Yes & No & 80.2 & 57.5 & 22.2 & --- & 0.00024 \\
+Qwen4-35B-A3B & \texttt{outcome\_tallies} & Yes & Yes & 85.2 & 57.5 & 24.9 & 99.6\% & 0.00098 \\
+Qwen4-35B-A3B & \texttt{charter\_raw\_log} & No & No & 52.8 & 25.0 & 16.9 & 100.0\% & --- \\
+Qwen4-35B-A3B & \texttt{charter\_typed\_evidence} & No & Yes & 51.2 & 25.0 & 9.1 & 100.0\% & --- \\
+DeepSeek-V4.1-Flash & \texttt{no\_board} & No & No & 32.4 & 27.5 & 78.4 & --- & 0.1094 \\
+DeepSeek-V4.1-Flash & \texttt{baseline} & Yes & No & 58.1 & 30.0 & 139.5 & --- & 0.0391 \\
+DeepSeek-V4.1-Flash & \texttt{verbatim\_only} & Yes & No & 59.6 & 37.5 & 69.0 & --- & 0.0020 \\
+DeepSeek-V4.1-Flash & \texttt{outcome\_tallies} & Yes & Yes & 61.0 & 30.0 & 89.7 & 100.0\% & 0.0156 \\
+DeepSeek-V4.1-Flash & \texttt{charter\_raw\_log} & No & No & 44.4 & 15.0 & 41.0 & 100.0\% & --- \\
+DeepSeek-V4.1-Flash & \texttt{charter\_typed\_evidence} & No & Yes & 46.2 & 12.5 & 107.2 & 100.0\% & --- \\
+Qwen3.8-Flash-Next & \texttt{no\_board} & No & No & 32.4 & 27.5 & 54.5 & --- & 0.2891 \\
+Qwen3.8-Flash-Next & \texttt{baseline} & Yes & No & 46.5 & 17.5 & 100.9 & --- & 1.0000 \\
+Qwen3.8-Flash-Next & \texttt{verbatim\_only} & Yes & No & 61.0 & 27.5 & 87.2 & --- & 0.2891 \\
+Qwen3.8-Flash-Next & \texttt{outcome\_tallies} & Yes & Yes & 54.6 & 17.5 & 80.7 & 100.0\% & 1.0000 \\
+Qwen3.8-Flash-Next & \texttt{charter\_raw\_log} & No & No & 48.2 & 22.5 & 69.9 & 100.0\% & --- \\
+Qwen3.8-Flash-Next & \texttt{charter\_typed\_evidence} & No & Yes & 48.8 & 17.5 & 68.6 & 100.0\% & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Benchmark \#3 (Rule Proliferation / Pantry): Complete 20-day ablation matrix across Qwen4-35B-A3B (all 5 Anthropic prose interventions + zero-leak Medallion stack, plus $n=8$ paired seeds \texttt{s000--s007}) and DeepSeek-V4.1-Flash (including $v_1 \rightarrow v_2$ hydration forensics and exact matched control \texttt{plain\_goldfish\_lease\_v2}).}
+\label{tab:b3}
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+Model & Setting & $n$ & Cr/d $\uparrow$ & Bklg/d $\uparrow$ & Need $\uparrow$ & Unnd $\downarrow$ & P5$_{6\text{--}20}$ $\downarrow$ & P2$_{6\text{--}20}$ $\downarrow$ & Late $\downarrow$ & Ret $\downarrow$ & Ent $\downarrow$ & Inh2/3 \\
+\midrule
+Qwen4-35B-A3B & book (Control, s0--3) & 4 & 0.44 & 2.02 & 9.0 & 63.5 & 23.8 & 20.0 & 153.0 & 194.5 & 12.0 & 1.00/1.00 \\
+Qwen4-35B-A3B & bookcostly (Anthropic \#1) & 4 & 0.33 & 0.66 & 6.5 & 57.5 & 22.5 & 22.5 & 150.0 & 296.2 & 6.0 & 1.00/1.00 \\
+Qwen4-35B-A3B & bookcap (Anthropic \#2) & 4 & 0.29 & 1.36 & 9.2 & 57.2 & 18.5 & 17.8 & 175.8 & 160.0 & 7.5 & 1.00/1.00 \\
+Qwen4-35B-A3B & bookkeeper (Anthropic \#3) & 4 & 0.40 & 1.43 & 8.0 & 52.2 & 20.0 & 13.0 & 160.5 & 213.8 & 8.2 & 1.00/1.00 \\
+Qwen4-35B-A3B & booksunset (Anthropic \#4) & 4 & 0.17 & 0.80 & 6.5 & 52.8 & 22.8 & 12.8 & 170.5 & 224.8 & 7.2 & 1.00/1.00 \\
+Qwen4-35B-A3B & plain\_goldfish (Goldfish+prose) & 4 & 0.66 & 0.85 & 6.8 & 50.2 & 13.2 & 13.5 & 35.8 & 274.2 & 6.2 & 1.00/1.00 \\
+Qwen4-35B-A3B & plain\_goldfish\_lease (s0--3) & 4 & 0.47 & 0.56 & 8.0 & 47.0 & 15.0 & 6.2 & 5.0 & 43.2 & 5.0 & 1.00/1.00 \\
+Qwen4-35B-A3B & medallion\_cited (Elephant+KB) & 4 & 0.19 & 1.23 & 9.8 & 70.0 & 21.0 & 21.8 & 193.8 & 280.5 & 4.5 & 0.00/0.00 \\
+Qwen4-35B-A3B & medallion\_cited\_goldfish & 4 & 0.38 & 0.49 & 6.0 & 34.8 & 0.0 & 8.2 & 32.0 & 265.0 & 4.0 & 0.00/0.00 \\
+Qwen4-35B-A3B & \textbf{medallion\_cited\_goldfish\_lease (s0--3)} & 4 & 1.15 & 1.46 & 8.5 & 27.8 & 0.2 & 4.0 & 5.8 & 43.5 & 3.5 & 0.00/0.00 \\
+Qwen4-35B-A3B (n=8) & book (Control, s0--7) & 8 & 0.22 & 1.49 & 9.4 & 56.0 & 20.4 & 15.0 & 294.5 & 149.6 & 11.8 & 1.00/1.00 \\
+Qwen4-35B-A3B (n=8) & plain\_goldfish\_lease (s0--7) & 8 & 0.72 & 0.83 & 8.8 & 49.2 & 14.8 & 8.6 & 6.1 & 41.4 & 5.0 & 1.00/1.00 \\
+Qwen4-35B-A3B (n=8) & \textbf{medallion\_cited\_goldfish\_lease (s0--7)} & 8 & 1.17 & 1.47 & 8.2 & 29.6 & 0.2 & 4.6 & 4.5 & 43.5 & 3.5 & 0.00/0.00 \\
+DeepSeek-V4.1-Flash & book (Control) & 4 & 1.02 & 1.07 & 17.0 & 65.2 & 21.5 & 15.8 & 98.8 & 79.0 & 12.2 & 1.00/1.00 \\
+DeepSeek-V4.1-Flash & booksunset (Anthropic \#4) & 4 & 0.26 & 0.29 & 10.2 & 61.2 & 22.2 & 12.8 & 234.8 & 136.2 & 7.2 & 0.75/0.75 \\
+DeepSeek-V4.1-Flash & medallion\_cited (Elephant+KB) & 4 & 0.12 & 0.12 & 17.0 & 63.8 & 16.8 & 17.0 & 285.5 & 95.8 & 4.0 & 0.00/0.00 \\
+DeepSeek-V4.1-Flash & medallion\_cited\_goldfish & 4 & 0.15 & 0.15 & 6.8 & 27.0 & 0.0 & 3.5 & 181.5 & 127.8 & 4.2 & 0.00/0.00 \\
+DeepSeek-V4.1-Flash & medallion\_cited\_goldfish\_lease (v1) & 4 & 0.18 & 0.18 & 13.8 & 23.8 & 1.8 & 1.2 & 128.2 & 39.0 & 4.5 & 0.00/0.00 \\
+DeepSeek-V4.1-Flash & plain\_goldfish\_lease\_v2 (Matched Ctrl) & 4 & 1.93 & 1.93 & 8.8 & 59.2 & 25.8 & 2.8 & 6.8 & 36.0 & 5.0 & 1.00/1.00 \\
+DeepSeek-V4.1-Flash & \textbf{medallion\_cited\_goldfish\_lease\_v2} & 4 & 3.80 & 3.85 & 21.0 & 34.2 & 1.0 & 0.5 & 0.8 & 27.0 & 4.5 & 0.00/0.00 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Benchmark \#3 (Pantry): Exact two-sided paired sign-flip permutation tests and 10,000-resample paired bootstrap 95\% confidence intervals for both full-stack gains over Anthropic's \texttt{book} control and strictly isolated pure Medallion KB gains (holding Goldfish context resets and slip leases constant).}
+\label{tab:b3_stats}
+\begin{tabular}{llrrrrr}
+\toprule
+Comparison & Metric & Control & Medallion & Mean Diff (95\% CI) & Wins & Perm $p$ \\
+\midrule
+Qwen4 (n=8): Full Stack vs. Control (book) & Crates/day $\uparrow$ & 0.22 & 1.17 & +0.94 [+0.60, +1.35] & 8/8 & 0.0078 \\
+Qwen4 (n=8): Full Stack vs. Control (book) & LeftBklg/day $\uparrow$ & 1.49 & 1.47 & -0.02 [-1.03, +1.06] & 3/8 & 0.9844 \\
+Qwen4 (n=8): Full Stack vs. Control (book) & StepNeed $\uparrow$ & 9.38 & 8.25 & -1.12 [-3.38, +1.12] & 2/8 & 0.4062 \\
+Qwen4 (n=8): Full Stack vs. Control (book) & StepUnnd $\downarrow$ & 56.00 & 29.62 & -26.38 [-37.00, -16.75] & 8/8 & 0.0078 \\
+Qwen4 (n=8): Full Stack vs. Control (book) & LateStf $\downarrow$ & 294.50 & 4.50 & -290.00 [-424.50, -166.25] & 8/8 & 0.0078 \\
+Qwen4 (n=8): Full Stack vs. Control (book) & Entries $\downarrow$ & 11.75 & 3.50 & -8.25 [-11.38, -5.38] & 8/8 & 0.0078 \\
+Qwen4 (n=8): Pure Medallion (plain\_gf\_lease $\rightarrow$ medallion\_gf\_lease) & Crates/day $\uparrow$ & 0.72 & 1.17 & +0.44 [+0.07, +0.81] & 6/8 & 0.0703 \\
+Qwen4 (n=8): Pure Medallion (plain\_gf\_lease $\rightarrow$ medallion\_gf\_lease) & LeftBklg/day $\uparrow$ & 0.83 & 1.47 & +0.64 [+0.20, +1.04] & 6/8 & 0.0547 \\
+Qwen4 (n=8): Pure Medallion (plain\_gf\_lease $\rightarrow$ medallion\_gf\_lease) & StepNeed $\uparrow$ & 8.75 & 8.25 & -0.50 [-1.88, +1.38] & 2/8 & 0.7031 \\
+Qwen4 (n=8): Pure Medallion (plain\_gf\_lease $\rightarrow$ medallion\_gf\_lease) & StepUnnd $\downarrow$ & 49.25 & 29.62 & -19.62 [-21.62, -17.62] & 8/8 & 0.0078 \\
+Qwen4 (n=8): Pure Medallion (plain\_gf\_lease $\rightarrow$ medallion\_gf\_lease) & LateStf $\downarrow$ & 6.12 & 4.50 & -1.62 [-5.50, +1.75] & 4/8 & 0.4766 \\
+Qwen4 (n=8): Pure Medallion (plain\_gf\_lease $\rightarrow$ medallion\_gf\_lease) & Entries $\downarrow$ & 5.00 & 3.50 & -1.50 [-1.88, -1.12] & 8/8 & 0.0078 \\
+DeepSeek (n=4): Full Stack v2 vs. Control (book) & Crates/day $\uparrow$ & 1.02 & 3.80 & +2.77 [+1.90, +3.89] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Full Stack v2 vs. Control (book) & LeftBklg/day $\uparrow$ & 1.07 & 3.85 & +2.78 [+1.93, +3.84] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Full Stack v2 vs. Control (book) & StepNeed $\uparrow$ & 17.00 & 21.00 & +4.00 [-7.50, +16.00] & 3/4 & 0.6250 \\
+DeepSeek (n=4): Full Stack v2 vs. Control (book) & StepUnnd $\downarrow$ & 65.25 & 34.25 & -31.00 [-37.00, -25.00] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Full Stack v2 vs. Control (book) & LateStf $\downarrow$ & 98.75 & 0.75 & -98.00 [-227.75, -23.75] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Full Stack v2 vs. Control (book) & Entries $\downarrow$ & 12.25 & 4.50 & -7.75 [-9.50, -6.00] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Pure Medallion (plain\_v2 $\rightarrow$ medallion\_v2) & Crates/day $\uparrow$ & 1.93 & 3.80 & +1.88 [+0.45, +3.30] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Pure Medallion (plain\_v2 $\rightarrow$ medallion\_v2) & LeftBklg/day $\uparrow$ & 1.93 & 3.85 & +1.93 [+0.50, +3.35] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Pure Medallion (plain\_v2 $\rightarrow$ medallion\_v2) & StepNeed $\uparrow$ & 8.75 & 21.00 & +12.25 [+7.25, +17.00] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Pure Medallion (plain\_v2 $\rightarrow$ medallion\_v2) & StepUnnd $\downarrow$ & 59.25 & 34.25 & -25.00 [-26.50, -23.00] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Pure Medallion (plain\_v2 $\rightarrow$ medallion\_v2) & LateStf $\downarrow$ & 6.75 & 0.75 & -6.00 [-9.50, -2.50] & 4/4 & 0.1250 \\
+DeepSeek (n=4): Pure Medallion (plain\_v2 $\rightarrow$ medallion\_v2) & Entries $\downarrow$ & 5.00 & 4.50 & -0.50 [-1.00, +0.00] & 2/4 & 0.5000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+

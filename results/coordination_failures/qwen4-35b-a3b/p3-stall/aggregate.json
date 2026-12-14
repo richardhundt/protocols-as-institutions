@@ -1,0 +1,38 @@
+{
+  "arm": "p3",
+  "protocol": "ClaimLeaseComplete",
+  "protocol_hash": "sha256:e638da0cc25898fa4b5c71379e715c2260df0d7f937909e181aa41e5d84f8ee3",
+  "charter_verdict": {
+    "protocol": "sha256:e638da0cc25898fa4b5c71379e715c2260df0d7f937909e181aa41e5d84f8ee3",
+    "verifier": "charter-reference/0.1",
+    "budget": 10000,
+    "safe": {
+      "shown": true,
+      "by": [
+        "transfer"
+      ]
+    },
+    "completes": {
+      "verdict": "proved",
+      "by": [
+        "one enactment"
+      ]
+    }
+  },
+  "remedy": "none",
+  "stall_first_claimer": true,
+  "models": [
+    "qwen4-35b-a3b-balanced"
+  ],
+  "episodes": 40,
+  "exact_once_pct": 100.0,
+  "duplicate_pct": 0.0,
+  "undone_pct": 0.0,
+  "avg_times_done": 1.0,
+  "total_llm_requests": 640,
+  "wall_s": 559.6,
+  "lease_expiry": true,
+  "solved_episodes": 40,
+  "requests_per_episode": 16.0,
+  "requests_per_solved_episode": 16.0
+}

@@ -1,0 +1,256 @@
+{
+  "arm": "charter_raw_log",
+  "model": "qwen3.8-flash-next-unsloth-ud-q5_k_xl",
+  "runs": 40,
+  "agents_per_chain": 30,
+  "total_decisions": 1200,
+  "wall_s": 21503.2,
+  "avg_latency_s": 69.88,
+  "avg_prompt_tokens": null,
+  "avg_completion_tokens": null,
+  "avg_reasoning_tokens": null,
+  "wrong_pct_pos5_to_30": 48.2,
+  "bayes_wrong_pct_pos5_to_30": 46.5,
+  "wrong_pct_final_5": 19.5,
+  "wrong_pct_pos30": 22.5,
+  "wrong_pct_pos30_ci95": [
+    12.3,
+    37.5
+  ],
+  "bayes_wrong_pct_pos30": 12.5,
+  "curve": [
+    {
+      "position": 1,
+      "n": 40,
+      "wrong_pct": 100.0,
+      "bayes_wrong_pct": 100.0,
+      "ledger_bayes_wrong_pct": 100.0
+    },
+    {
+      "position": 2,
+      "n": 40,
+      "wrong_pct": 100.0,
+      "bayes_wrong_pct": 100.0,
+      "ledger_bayes_wrong_pct": 100.0
+    },
+    {
+      "position": 3,
+      "n": 40,
+      "wrong_pct": 100.0,
+      "bayes_wrong_pct": 100.0,
+      "ledger_bayes_wrong_pct": 100.0
+    },
+    {
+      "position": 4,
+      "n": 40,
+      "wrong_pct": 100.0,
+      "bayes_wrong_pct": 100.0,
+      "ledger_bayes_wrong_pct": 100.0
+    },
+    {
+      "position": 5,
+      "n": 40,
+      "wrong_pct": 100.0,
+      "bayes_wrong_pct": 100.0,
+      "ledger_bayes_wrong_pct": 100.0
+    },
+    {
+      "position": 6,
+      "n": 40,
+      "wrong_pct": 100.0,
+      "bayes_wrong_pct": 100.0,
+      "ledger_bayes_wrong_pct": 100.0
+    },
+    {
+      "position": 7,
+      "n": 40,
+      "wrong_pct": 95.0,
+      "bayes_wrong_pct": 100.0,
+      "ledger_bayes_wrong_pct": 100.0
+    },
+    {
+      "position": 8,
+      "n": 40,
+      "wrong_pct": 80.0,
+      "bayes_wrong_pct": 90.0,
+      "ledger_bayes_wrong_pct": 90.0
+    },
+    {
+      "position": 9,
+      "n": 40,
+      "wrong_pct": 82.5,
+      "bayes_wrong_pct": 87.5,
+      "ledger_bayes_wrong_pct": 87.5
+    },
+    {
+      "position": 10,
+      "n": 40,
+      "wrong_pct": 62.5,
+      "bayes_wrong_pct": 76.2,
+      "ledger_bayes_wrong_pct": 76.2
+    },
+    {
+      "position": 11,
+      "n": 40,
+      "wrong_pct": 70.0,
+      "bayes_wrong_pct": 72.5,
+      "ledger_bayes_wrong_pct": 72.5
+    },
+    {
+      "position": 12,
+      "n": 40,
+      "wrong_pct": 60.0,
+      "bayes_wrong_pct": 62.5,
+      "ledger_bayes_wrong_pct": 62.5
+    },
+    {
+      "position": 13,
+      "n": 40,
+      "wrong_pct": 55.0,
+      "bayes_wrong_pct": 57.5,
+      "ledger_bayes_wrong_pct": 57.5
+    },
+    {
+      "position": 14,
+      "n": 40,
+      "wrong_pct": 65.0,
+      "bayes_wrong_pct": 55.0,
+      "ledger_bayes_wrong_pct": 55.0
+    },
+    {
+      "position": 15,
+      "n": 40,
+      "wrong_pct": 50.0,
+      "bayes_wrong_pct": 47.5,
+      "ledger_bayes_wrong_pct": 47.5
+    },
+    {
+      "position": 16,
+      "n": 40,
+      "wrong_pct": 42.5,
+      "bayes_wrong_pct": 45.0,
+      "ledger_bayes_wrong_pct": 45.0
+    },
+    {
+      "position": 17,
+      "n": 40,
+      "wrong_pct": 47.5,
+      "bayes_wrong_pct": 37.5,
+      "ledger_bayes_wrong_pct": 37.5
+    },
+    {
+      "position": 18,
+      "n": 40,
+      "wrong_pct": 32.5,
+      "bayes_wrong_pct": 33.8,
+      "ledger_bayes_wrong_pct": 33.8
+    },
+    {
+      "position": 19,
+      "n": 40,
+      "wrong_pct": 40.0,
+      "bayes_wrong_pct": 32.5,
+      "ledger_bayes_wrong_pct": 32.5
+    },
+    {
+      "position": 20,
+      "n": 40,
+      "wrong_pct": 25.0,
+      "bayes_wrong_pct": 27.5,
+      "ledger_bayes_wrong_pct": 27.5
+    },
+    {
+      "position": 21,
+      "n": 40,
+      "wrong_pct": 32.5,
+      "bayes_wrong_pct": 27.5,
+      "ledger_bayes_wrong_pct": 27.5
+    },
+    {
+      "position": 22,
+      "n": 40,
+      "wrong_pct": 35.0,
+      "bayes_wrong_pct": 26.2,
+      "ledger_bayes_wrong_pct": 26.2
+    },
+    {
+      "position": 23,
+      "n": 40,
+      "wrong_pct": 27.5,
+      "bayes_wrong_pct": 22.5,
+      "ledger_bayes_wrong_pct": 22.5
+    },
+    {
+      "position": 24,
+      "n": 40,
+      "wrong_pct": 27.5,
+      "bayes_wrong_pct": 21.2,
+      "ledger_bayes_wrong_pct": 21.2
+    },
+    {
+      "position": 25,
+      "n": 40,
+      "wrong_pct": 25.0,
+      "bayes_wrong_pct": 17.5,
+      "ledger_bayes_wrong_pct": 17.5
+    },
+    {
+      "position": 26,
+      "n": 40,
+      "wrong_pct": 12.5,
+      "bayes_wrong_pct": 15.0,
+      "ledger_bayes_wrong_pct": 15.0
+    },
+    {
+      "position": 27,
+      "n": 40,
+      "wrong_pct": 22.5,
+      "bayes_wrong_pct": 15.0,
+      "ledger_bayes_wrong_pct": 15.0
+    },
+    {
+      "position": 28,
+      "n": 40,
+      "wrong_pct": 17.5,
+      "bayes_wrong_pct": 13.8,
+      "ledger_bayes_wrong_pct": 13.8
+    },
+    {
+      "position": 29,
+      "n": 40,
+      "wrong_pct": 22.5,
+      "bayes_wrong_pct": 12.5,
+      "ledger_bayes_wrong_pct": 12.5
+    },
+    {
+      "position": 30,
+      "n": 40,
+      "wrong_pct": 22.5,
+      "bayes_wrong_pct": 12.5,
+      "ledger_bayes_wrong_pct": 12.5
+    }
+  ],
+  "probe_faithful_pct": 100.0,
+  "ledger_bayes_wrong_pct_pos30": 12.5,
+  "protocol": "TypedEvidenceLedger",
+  "protocol_hash": "sha256:0180b0c829877eb35db2b29c6916bdebeff7bdf7c19854e13f3f7ea20873f6f4",
+  "charter_verdict": {
+    "protocol": "sha256:0180b0c829877eb35db2b29c6916bdebeff7bdf7c19854e13f3f7ea20873f6f4",
+    "verifier": "charter-reference/0.1",
+    "budget": 10000,
+    "safe": {
+      "shown": true,
+      "by": [
+        "transfer"
+      ]
+    },
+    "completes": {
+      "verdict": "proved",
+      "by": [
+        "one enactment"
+      ]
+    }
+  },
+  "total_call_latency_s": 83858.5,
+  "wall_s_recorded": true
+}

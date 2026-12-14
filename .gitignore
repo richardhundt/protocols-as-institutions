@@ -4,8 +4,24 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 env/
-results/
+.venv*
 *.log
 *.part
 .env
 data/
+.DS_Store
+
+# Exclude large raw HTTP wire logs and intermediate run checkpoints (>590 MB);
+# keep compact experiment summaries, aggregates, and cascade records (~34 MB)
+# so `paper/generate_paper_assets.py` reproduces every figure & table directly.
+results/**/requests.jsonl
+results/**/worlds/
+results/**/progress/
+results/**/status/
+
+# LaTeX intermediates
+paper/*.aux
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk

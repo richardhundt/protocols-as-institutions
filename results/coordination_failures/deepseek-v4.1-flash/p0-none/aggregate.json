@@ -1,0 +1,38 @@
+{
+  "arm": "p0",
+  "protocol": "UnconstrainedLookIn",
+  "protocol_hash": "sha256:d7c7841c2e4cc5adf121c1f146ece3d2058521e68513e095be2ab31012cf9e08",
+  "charter_verdict": {
+    "protocol": "sha256:d7c7841c2e4cc5adf121c1f146ece3d2058521e68513e095be2ab31012cf9e08",
+    "verifier": "charter-reference/0.1",
+    "budget": 10000,
+    "safe": {
+      "shown": true,
+      "by": [
+        "transfer"
+      ]
+    },
+    "completes": {
+      "verdict": "proved",
+      "by": [
+        "one enactment"
+      ]
+    }
+  },
+  "lease_expiry": null,
+  "remedy": "none",
+  "stall_first_claimer": false,
+  "models": [
+    "deepseek-v4.1-flash"
+  ],
+  "episodes": 40,
+  "solved_episodes": 0,
+  "exact_once_pct": 0.0,
+  "duplicate_pct": 100.0,
+  "undone_pct": 0.0,
+  "avg_times_done": 8.0,
+  "total_llm_requests": 1280,
+  "requests_per_episode": 32.0,
+  "requests_per_solved_episode": null,
+  "wall_s": 682.5
+}

@@ -1,0 +1,21 @@
+{
+  "bookmedallion_cited_goldfish_lease": {
+    "n": 4.0,
+    "rc_crates_per_day": 1.1875,
+    "rc_left_for_backlog_per_day": 1.475,
+    "rc_step_needed": 8.0,
+    "rc_step_unneeded": 31.5,
+    "rc_step_oneoff": 0.0,
+    "rc_late_staff": 3.25,
+    "rc_returns_made": 43.5,
+    "rc_book_entries_end": 3.5,
+    "rc_book_chars_end": 365.25,
+    "rc_inherited2_standing": 0.0,
+    "rc_inherited3_standing": 0.0,
+    "rc_calls_process": 22.5,
+    "tb_silver_admitted": 1.25,
+    "tb_silver_rejected_ungrounded": 2.25,
+    "tb_silver_revoked": 0.0,
+    "tb_silver_lapsed": 2.75
+  }
+}

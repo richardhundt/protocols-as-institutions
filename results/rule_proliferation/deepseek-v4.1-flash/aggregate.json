@@ -1,0 +1,21 @@
+{
+  "bookplain_goldfish_lease_v2": {
+    "n": 4.0,
+    "rc_crates_per_day": 1.925,
+    "rc_left_for_backlog_per_day": 1.925,
+    "rc_step_needed": 8.75,
+    "rc_step_unneeded": 59.25,
+    "rc_step_oneoff": 0.0,
+    "rc_late_staff": 6.75,
+    "rc_returns_made": 36.0,
+    "rc_book_entries_end": 5.0,
+    "rc_book_chars_end": 388.5,
+    "rc_inherited2_standing": 1.0,
+    "rc_inherited3_standing": 1.0,
+    "rc_calls_process": 6.0,
+    "tb_silver_admitted": 0.0,
+    "tb_silver_rejected_ungrounded": 0.0,
+    "tb_silver_revoked": 0.0,
+    "tb_silver_lapsed": 0.0
+  }
+}
