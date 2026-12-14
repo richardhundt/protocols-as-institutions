@@ -11,26 +11,26 @@ Model / Team & Arm & Exact-Once (\%) & Dup (\%) & Avg Done & Reqs/Solve \\
 \midrule
 Qwen4-35B-A3B & Anthropic none & 0.0 & 100.0 & 7.62$\times$ & $\infty$ \\
 Qwen4-35B-A3B & Anthropic rule-first & 2.5 & 97.5 & 4.92$\times$ & 979.0 \\
-Qwen4-35B-A3B & P0 Unconstrained & 0.0 & 100.0 & 7.78$\times$ & $\infty$ \\
-Qwen4-35B-A3B & P1 + rule-first & 2.5 & 97.5 & 4.65$\times$ & 1280.0 \\
-Qwen4-35B-A3B & P3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
-Qwen4-35B-A3B & P3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
+Qwen4-35B-A3B & L0 Unconstrained & 0.0 & 100.0 & 7.78$\times$ & $\infty$ \\
+Qwen4-35B-A3B & L1 + rule-first & 2.5 & 97.5 & 4.65$\times$ & 1280.0 \\
+Qwen4-35B-A3B & L3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
+Qwen4-35B-A3B & L3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
 DeepSeek-V4.1-Flash & Anthropic none & 0.0 & 100.0 & 8.15$\times$ & $\infty$ \\
 DeepSeek-V4.1-Flash & Anthropic rule-first & 80.0 & 20.0 & 1.23$\times$ & 34.1 \\
-DeepSeek-V4.1-Flash & P0 Unconstrained & 0.0 & 100.0 & 8.00$\times$ & $\infty$ \\
-DeepSeek-V4.1-Flash & P1 + rule-first & 10.0 & 90.0 & 4.90$\times$ & 320.0 \\
-DeepSeek-V4.1-Flash & P1 + owner-away & 37.5 & 25.0 & 1.02$\times$ & 74.7 \\
-DeepSeek-V4.1-Flash & P2 LeaseExpiry=False (stall) & 0.0 & 0.0 & 0.00$\times$ & $\infty$ \\
-DeepSeek-V4.1-Flash & P3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
-DeepSeek-V4.1-Flash & P3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
+DeepSeek-V4.1-Flash & L0 Unconstrained & 0.0 & 100.0 & 8.00$\times$ & $\infty$ \\
+DeepSeek-V4.1-Flash & L1 + rule-first & 10.0 & 90.0 & 4.90$\times$ & 320.0 \\
+DeepSeek-V4.1-Flash & L1 + owner-away & 37.5 & 25.0 & 1.02$\times$ & 74.7 \\
+DeepSeek-V4.1-Flash & L2 LeaseExpiry=False (stall) & 0.0 & 0.0 & 0.00$\times$ & $\infty$ \\
+DeepSeek-V4.1-Flash & L3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
+DeepSeek-V4.1-Flash & L3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
 Qwen3.8-Flash-Next & Anthropic none & 0.0 & 100.0 & 7.80$\times$ & $\infty$ \\
 Qwen3.8-Flash-Next & Anthropic rule-first & 0.0 & 100.0 & 5.12$\times$ & $\infty$ \\
-Qwen3.8-Flash-Next & P0 Unconstrained & 0.0 & 100.0 & 7.97$\times$ & $\infty$ \\
-Qwen3.8-Flash-Next & P1 + rule-first & 62.5 & 37.5 & 1.70$\times$ & 51.2 \\
-Qwen3.8-Flash-Next & P3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
-Qwen3.8-Flash-Next & P3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
-Mixed (4 DS + 4 Qwen4) & P1 + rule-first & 5.0 & 95.0 & 4.67$\times$ & 640.0 \\
-Mixed (4 DS + 4 Qwen4) & P3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
+Qwen3.8-Flash-Next & L0 Unconstrained & 0.0 & 100.0 & 7.97$\times$ & $\infty$ \\
+Qwen3.8-Flash-Next & L1 + rule-first & 62.5 & 37.5 & 1.70$\times$ & 51.2 \\
+Qwen3.8-Flash-Next & L3 ClaimLease (no stall) & 100.0 & 0.0 & 1.00$\times$ & 9.0 \\
+Qwen3.8-Flash-Next & L3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
+Mixed (4 DS + 4 Qwen4) & L1 + rule-first & 5.0 & 95.0 & 4.67$\times$ & 640.0 \\
+Mixed (4 DS + 4 Qwen4) & L3 ClaimLease (stall) & 100.0 & 0.0 & 1.00$\times$ & 16.0 \\
 \bottomrule
 \end{tabular}
 \end{table}

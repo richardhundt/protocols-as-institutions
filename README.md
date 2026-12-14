@@ -16,7 +16,7 @@ Built directly on Hall et al.'s (2026) unmodified simulation worlds and graders 
 
 | Benchmark | Scale | Prose Governance Baseline | Verified Protocol / Medallion + Goldfish |
 |---|---|---|---|
-| **1. Coordination Failures** | `1,120` episodes (`n=40`/cell) | Same-harness `P1`: `2.5%–62.5%` exact-once (`5.0%` mixed team; `51–1,280` reqs/solve) | **`ClaimLeaseComplete` (`P3`):** **`100.0%` exact-once** across all 3 models, mixed team & stall recovery (`9–16` reqs/solve; `P2-stall` negative control = `0.0%`) |
+| **1. Coordination Failures** | `1,120` episodes (`n=40`/cell) | Same-harness `L1`: `2.5%–62.5%` exact-once (`5.0%` mixed team; `51–1,280` reqs/solve) | **`ClaimLeaseComplete` (`L3`):** **`100.0%` exact-once** across all 3 models, mixed team & stall recovery (`9–16` reqs/solve; `L2-stall` negative control = `0.0%`) |
 | **2. Information Cascades** | `21,600` decisions (`3×6×40×30`) | `outcome_tallies` adds `0.0 pp` over prose; `verbatim_only` backfires on all 3 families | **`TypedEvidenceLedger`:** Qwen4 `77.5% → 25.0%` ($p=9.5\times 10^{-7}$, `4.1×` faster); DeepSeek **`12.5%` exact Bayes** ($p=0.039$ vs. base, $p=0.0020$ vs. quote rule); `100%` probe fidelity |
 | **3. Rule Proliferation (Pantry)** | `84` primary 20-day episodes | All 5 Anthropic prose fixes leave `40/40` obsolete rules alive and reduce throughput | **Zero-Leak Medallion KB + Goldfish + Lease:** `0.0` post-expiry `P5` re-infection checks on both models; pure Medallion KB isolation cuts unneeded checks `40%–42%` ($p=0.0078$ on Qwen4 `n=8`) and lifts throughput `+61%` (Qwen4) to `+97%` (DeepSeek `4/4` seeds, `3.80` crates/day, `2.4×` needed checks) |
 
@@ -35,7 +35,7 @@ Built directly on Hall et al.'s (2026) unmodified simulation worlds and graders 
 │   └── figures/                   # Figs 1–6 (vector .pdf + 300-DPI .png)
 ├── protocol_arms/
 │   ├── protocols.py               # Charter specs: UnconstrainedLookIn & ClaimLeaseComplete
-│   ├── coordination_runner.py     # Benchmark #1 same-harness P0 → P3 ladder
+│   ├── coordination_runner.py     # Benchmark #1 same-harness L0 → L3 ladder
 │   ├── cascades_protocol.py       # Charter spec: TypedEvidenceLedger
 │   ├── cascades_runner.py         # Benchmark #2 2×2 causal factorial runner
 │   ├── pantry_medallion.py        # Benchmark #3 ProcedureRegistry + zero-leak Tinderbox Medallion KB + GoldfishPantry
@@ -77,7 +77,7 @@ pip install -r requirements.txt && pip install -e .
 pip install "tinderbox-runtime>=0.5.0"
 ```
 
-### Benchmark #1 — Coordination Failures (`P0 → P3`)
+### Benchmark #1 — Coordination Failures (`L0 → L3`)
 ```bash
 python -m protocol_arms.coordination_runner \
   --arm p3 \

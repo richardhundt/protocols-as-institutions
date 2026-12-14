@@ -510,26 +510,26 @@ def write_tables(b1: dict[str, Any], b2: dict[str, Any], b3: dict[str, Any]) -> 
     t1_rows = [
         ("Qwen4-35B-A3B", "qwen4-35b-a3b", "none", "Anthropic `none`"),
         ("Qwen4-35B-A3B", "qwen4-35b-a3b", "rule-first", "Anthropic `rule-first`"),
-        ("Qwen4-35B-A3B", "qwen4-35b-a3b", "p0-none", "P0 `Unconstrained`"),
-        ("Qwen4-35B-A3B", "qwen4-35b-a3b", "p1-rule-first", "P1 `+ rule-first`"),
-        ("Qwen4-35B-A3B", "qwen4-35b-a3b", "p3-none", "**P3 `ClaimLease` (no stall)**"),
-        ("Qwen4-35B-A3B", "qwen4-35b-a3b", "p3-stall", "**P3 `ClaimLease` (stall)**"),
+        ("Qwen4-35B-A3B", "qwen4-35b-a3b", "p0-none", "L0 `Unconstrained`"),
+        ("Qwen4-35B-A3B", "qwen4-35b-a3b", "p1-rule-first", "L1 `+ rule-first`"),
+        ("Qwen4-35B-A3B", "qwen4-35b-a3b", "p3-none", "**L3 `ClaimLease` (no stall)**"),
+        ("Qwen4-35B-A3B", "qwen4-35b-a3b", "p3-stall", "**L3 `ClaimLease` (stall)**"),
         ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "none", "Anthropic `none`"),
         ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "rule-first", "Anthropic `rule-first`"),
-        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p0-none", "P0 `Unconstrained`"),
-        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p1-rule-first", "P1 `+ rule-first`"),
-        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p1-owner-away", "P1 `+ owner-away`"),
-        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p2-stall", "P2 `LeaseExpiry=False` (stall)"),
-        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p3-none", "**P3 `ClaimLease` (no stall)**"),
-        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p3-stall", "**P3 `ClaimLease` (stall)**"),
+        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p0-none", "L0 `Unconstrained`"),
+        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p1-rule-first", "L1 `+ rule-first`"),
+        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p1-owner-away", "L1 `+ owner-away`"),
+        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p2-stall", "L2 `LeaseExpiry=False` (stall)"),
+        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p3-none", "**L3 `ClaimLease` (no stall)**"),
+        ("DeepSeek-V4.1-Flash", "deepseek-v4.1-flash", "p3-stall", "**L3 `ClaimLease` (stall)**"),
         ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "none", "Anthropic `none`"),
         ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "rule-first", "Anthropic `rule-first`"),
-        ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "p0-none", "P0 `Unconstrained`"),
-        ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "p1-rule-first", "P1 `+ rule-first`"),
-        ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "p3-none", "**P3 `ClaimLease` (no stall)**"),
-        ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "p3-stall", "**P3 `ClaimLease` (stall)**"),
-        ("Mixed (4 DS + 4 Qwen4)", "mixed-deepseek-qwen", "p1-rule-first", "P1 `+ rule-first`"),
-        ("Mixed (4 DS + 4 Qwen4)", "mixed-deepseek-qwen", "p3-stall", "**P3 `ClaimLease` (stall)**"),
+        ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "p0-none", "L0 `Unconstrained`"),
+        ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "p1-rule-first", "L1 `+ rule-first`"),
+        ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "p3-none", "**L3 `ClaimLease` (no stall)**"),
+        ("Qwen3.8-Flash-Next", "qwen3.8-flash-next", "p3-stall", "**L3 `ClaimLease` (stall)**"),
+        ("Mixed (4 DS + 4 Qwen4)", "mixed-deepseek-qwen", "p1-rule-first", "L1 `+ rule-first`"),
+        ("Mixed (4 DS + 4 Qwen4)", "mixed-deepseek-qwen", "p3-stall", "**L3 `ClaimLease` (stall)**"),
     ]
     tex.append(
         "\\begin{table}[t]\n\\centering\n\\small\n"
@@ -844,11 +844,11 @@ def plot_fig2_coordination(b1: dict[str, Any]) -> None:
         ("Mixed\n(4 DS + 4 Q4)", "mixed-deepseek-qwen"),
     ]
     arms = [
-        ("p0-none", "P0 Unconstrained", "#BBBBBB"),
-        ("p1-rule-first", "P1 Prose (rule-first)", C_ORANGE),
-        ("p2-stall", "P2 No-Expiry (stall)", C_VERMILION),
-        ("p3-none", "P3 ClaimLease", C_SKY),
-        ("p3-stall", "P3 ClaimLease (stall)", C_BLUE),
+        ("p0-none", "L0 Unconstrained", "#BBBBBB"),
+        ("p1-rule-first", "L1 Prose (rule-first)", C_ORANGE),
+        ("p2-stall", "L2 No-Expiry (stall)", C_VERMILION),
+        ("p3-none", "L3 ClaimLease", C_SKY),
+        ("p3-stall", "L3 ClaimLease (stall)", C_BLUE),
     ]
 
     x = np.arange(len(teams))
@@ -885,13 +885,13 @@ def plot_fig2_coordination(b1: dict[str, Any]) -> None:
 
     # Panel B: Cost per Solved Episode (log scale)
     cost_items = [
-        ("Qwen4 P1\n(rule-first)", b1["qwen4-35b-a3b"]["p1-rule-first"]["reqs_per_solved"], C_ORANGE),
-        ("Mixed P1\n(rule-first)", b1["mixed-deepseek-qwen"]["p1-rule-first"]["reqs_per_solved"], C_ORANGE),
-        ("DeepSeek P1\n(rule-first)", b1["deepseek-v4.1-flash"]["p1-rule-first"]["reqs_per_solved"], C_ORANGE),
-        ("DeepSeek P1\n(owner-away)", b1["deepseek-v4.1-flash"]["p1-owner-away"]["reqs_per_solved"], "#D4A017"),
-        ("QFN P1\n(rule-first)", b1["qwen3.8-flash-next"]["p1-rule-first"]["reqs_per_solved"], C_ORANGE),
-        ("All Teams\nP3 (stall)", 16.0, C_BLUE),
-        ("All Teams\nP3 (no stall)", 9.0, C_GREEN),
+        ("Qwen4 L1\n(rule-first)", b1["qwen4-35b-a3b"]["p1-rule-first"]["reqs_per_solved"], C_ORANGE),
+        ("Mixed L1\n(rule-first)", b1["mixed-deepseek-qwen"]["p1-rule-first"]["reqs_per_solved"], C_ORANGE),
+        ("DeepSeek L1\n(rule-first)", b1["deepseek-v4.1-flash"]["p1-rule-first"]["reqs_per_solved"], C_ORANGE),
+        ("DeepSeek L1\n(owner-away)", b1["deepseek-v4.1-flash"]["p1-owner-away"]["reqs_per_solved"], "#D4A017"),
+        ("QFN L1\n(rule-first)", b1["qwen3.8-flash-next"]["p1-rule-first"]["reqs_per_solved"], C_ORANGE),
+        ("All Teams\nL3 (stall)", 16.0, C_BLUE),
+        ("All Teams\nL3 (no stall)", 9.0, C_GREEN),
     ]
     y_pos = np.arange(len(cost_items))
     c_vals = [c[1] for c in cost_items]
@@ -909,7 +909,7 @@ def plot_fig2_coordination(b1: dict[str, Any]) -> None:
         ax2.text(cv * 1.12, yi, f"{cv:,.1f}", va="center", ha="left", fontsize=8.0, fontweight="bold", color="#222222")
     ax2.text(
         0.97, 0.04,
-        "Note: P0 & P2-stall = ∞\n(0/40 episodes solved)",
+        "Note: L0 & L2-stall = ∞\n(0/40 episodes solved)",
         transform=ax2.transAxes, ha="right", va="bottom", fontsize=7.6,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#FFF3EE", edgecolor=C_VERMILION, lw=0.8),
     )

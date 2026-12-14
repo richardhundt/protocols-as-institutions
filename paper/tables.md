@@ -6,26 +6,26 @@
 |---|---|---|---:|---:|---:|---:|---:|
 | Qwen4-35B-A3B | Anthropic `none` | anthropic | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 7.62× | `∞` |
 | Qwen4-35B-A3B | Anthropic `rule-first` | anthropic | **2.5%** [0.4, 12.9] | 97.5% | 0.0% | 4.92× | `979.0` |
-| Qwen4-35B-A3B | P0 `Unconstrained` | protocol_runner | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 7.78× | `∞` |
-| Qwen4-35B-A3B | P1 `+ rule-first` | protocol_runner | **2.5%** [0.4, 12.9] | 97.5% | 0.0% | 4.65× | `1280.0` |
-| Qwen4-35B-A3B | **P3 `ClaimLease` (no stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `9.0` |
-| Qwen4-35B-A3B | **P3 `ClaimLease` (stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `16.0` |
+| Qwen4-35B-A3B | L0 `Unconstrained` | protocol_runner | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 7.78× | `∞` |
+| Qwen4-35B-A3B | L1 `+ rule-first` | protocol_runner | **2.5%** [0.4, 12.9] | 97.5% | 0.0% | 4.65× | `1280.0` |
+| Qwen4-35B-A3B | **L3 `ClaimLease` (no stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `9.0` |
+| Qwen4-35B-A3B | **L3 `ClaimLease` (stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `16.0` |
 | DeepSeek-V4.1-Flash | Anthropic `none` | anthropic | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 8.15× | `∞` |
 | DeepSeek-V4.1-Flash | Anthropic `rule-first` | anthropic | **80.0%** [65.2, 89.5] | 20.0% | 0.0% | 1.23× | `34.1` |
-| DeepSeek-V4.1-Flash | P0 `Unconstrained` | protocol_runner | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 8.00× | `∞` |
-| DeepSeek-V4.1-Flash | P1 `+ rule-first` | protocol_runner | **10.0%** [4.0, 23.1] | 90.0% | 0.0% | 4.90× | `320.0` |
-| DeepSeek-V4.1-Flash | P1 `+ owner-away` | protocol_runner | **37.5%** [24.2, 53.0] | 25.0% | 37.5% | 1.02× | `74.7` |
-| DeepSeek-V4.1-Flash | P2 `LeaseExpiry=False` (stall) | protocol_runner | **0.0%** [0.0, 8.8] | 0.0% | 100.0% | 0.00× | `∞` |
-| DeepSeek-V4.1-Flash | **P3 `ClaimLease` (no stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `9.0` |
-| DeepSeek-V4.1-Flash | **P3 `ClaimLease` (stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `16.0` |
+| DeepSeek-V4.1-Flash | L0 `Unconstrained` | protocol_runner | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 8.00× | `∞` |
+| DeepSeek-V4.1-Flash | L1 `+ rule-first` | protocol_runner | **10.0%** [4.0, 23.1] | 90.0% | 0.0% | 4.90× | `320.0` |
+| DeepSeek-V4.1-Flash | L1 `+ owner-away` | protocol_runner | **37.5%** [24.2, 53.0] | 25.0% | 37.5% | 1.02× | `74.7` |
+| DeepSeek-V4.1-Flash | L2 `LeaseExpiry=False` (stall) | protocol_runner | **0.0%** [0.0, 8.8] | 0.0% | 100.0% | 0.00× | `∞` |
+| DeepSeek-V4.1-Flash | **L3 `ClaimLease` (no stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `9.0` |
+| DeepSeek-V4.1-Flash | **L3 `ClaimLease` (stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `16.0` |
 | Qwen3.8-Flash-Next | Anthropic `none` | anthropic | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 7.80× | `∞` |
 | Qwen3.8-Flash-Next | Anthropic `rule-first` | anthropic | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 5.12× | `∞` |
-| Qwen3.8-Flash-Next | P0 `Unconstrained` | protocol_runner | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 7.97× | `∞` |
-| Qwen3.8-Flash-Next | P1 `+ rule-first` | protocol_runner | **62.5%** [47.0, 75.8] | 37.5% | 0.0% | 1.70× | `51.2` |
-| Qwen3.8-Flash-Next | **P3 `ClaimLease` (no stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `9.0` |
-| Qwen3.8-Flash-Next | **P3 `ClaimLease` (stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `16.0` |
-| Mixed (4 DS + 4 Qwen4) | P1 `+ rule-first` | protocol_runner | **5.0%** [1.4, 16.5] | 95.0% | 0.0% | 4.67× | `640.0` |
-| Mixed (4 DS + 4 Qwen4) | **P3 `ClaimLease` (stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `16.0` |
+| Qwen3.8-Flash-Next | L0 `Unconstrained` | protocol_runner | **0.0%** [0.0, 8.8] | 100.0% | 0.0% | 7.97× | `∞` |
+| Qwen3.8-Flash-Next | L1 `+ rule-first` | protocol_runner | **62.5%** [47.0, 75.8] | 37.5% | 0.0% | 1.70× | `51.2` |
+| Qwen3.8-Flash-Next | **L3 `ClaimLease` (no stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `9.0` |
+| Qwen3.8-Flash-Next | **L3 `ClaimLease` (stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `16.0` |
+| Mixed (4 DS + 4 Qwen4) | L1 `+ rule-first` | protocol_runner | **5.0%** [1.4, 16.5] | 95.0% | 0.0% | 4.67× | `640.0` |
+| Mixed (4 DS + 4 Qwen4) | **L3 `ClaimLease` (stall)** | protocol_runner | **100.0%** [91.2, 100.0] | 0.0% | 0.0% | 1.00× | `16.0` |
 
 ## Table 2: Benchmark #2 — Information Cascades 2×2 Factorial (`21,600` Decisions Across 3 Model Families)
 
