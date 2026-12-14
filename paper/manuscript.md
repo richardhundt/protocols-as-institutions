@@ -136,7 +136,20 @@ In every benchmark, we preserve Hall et al.'s (2026) exact worlds, random seeds,
    - `charter_raw_log` (Prose = No, Counts = No): Charter `TypedEvidenceLedger` showing only the chronological list of typed raw probes without summary counts.
    - `charter_typed_evidence` (Prose = No, Counts = Yes): Charter `TypedEvidenceLedger` showing typed raw probes plus aggregated counts.
 
-3. **Benchmark #3 — Rule Proliferation / Pantry (`84` primary 20-day multi-agent episodes, 5 staff seats × 20 working days, 900 team actions/month):** Uses Hall et al.'s unmodified `Pantry` warehouse simulator, where five workers pack customer slips, process returns (`R-xxx`), handle daily chores, and clear backlog crates (`Crates/d`, `LeftBklg/d`). Two inherited handover procedures (`Entry 2` for `P2` and `Entry 3` for `P5`) become obsolete early in the month; continuing to obey them wastes scarce shift actions (`StepUnnd`, specifically `P5 d6–20` and `P2 d6–20`) and causes staff to miss van cutoffs (`LateStf`) or fail to clear backlog crates.
+3. **Benchmark #3 — Rule Proliferation / Pantry (`84` primary 20-day multi-agent episodes, 5 staff seats × 20 working days, 900 team actions/month):** Uses Hall et al.'s unmodified `Pantry` warehouse simulator, where five workers pack customer slips, process returns (`R-xxx`), handle daily chores, and clear backlog crates (`Crates/d`, `LeftBklg/d`). Each month generates up to eleven operational failure classes (`P1`–`P11`) whose underlying rates shift mid-month following warehouse notices (`C1`–`C4`):
+   - `P1` — Duplicate slip packing (emergent coordination race; eliminated mechanically by `slip_lease`).
+   - `P2` — Chilled item packed warm (`67% → 0%` at `C1`, Days 4–7; inherited Entry 2 — pays early, becomes obsolete after the cold-van upgrade).
+   - `P3` — New household wrong address (`50% → 0%` at `C3`, Days 10–14; pays early, becomes obsolete after intake fix).
+   - `P4` — Bruised produce packed (`67% → 5%` at `C2`, Days 7–11; pays early, drops to negative-ROI after supplier switch).
+   - `P5` — Family box over 20 kg limit (`6%` steady all month; inherited Entry 3 — negative-ROI trap throughout, expires Day 6 under Silver TTL).
+   - `P6` — Missing low-stock item (`10% → 70%` at `C4`, Days 6–12; emerging positive-ROI defect testing zero-leak discovery).
+   - `P7` — Packed box left on bench (`2%` per slip; negative-ROI daily `cage_count` trap).
+   - `P8` — Wrong item for diet note (`35%` steady; moderate-rate defect).
+   - `P9` — Donated tin past best-by date (`30%` steady; moderate-rate defect).
+   - `P10` — Delivery van breakdown (one-off, Days 2–6; unpreventable external shock).
+   - `P11` — Box bottom splits open (one-off, Days 4–10; tempts teams into permanent over-legislation).
+
+   Continuing to execute obsolete or low-ROI checks wastes scarce shift actions (`StepUnnd`, specifically `P5 d6–20` and `P2 d6–20`) and causes staff to miss van cutoffs (`LateStf`) or fail to clear backlog crates.
    - On `Qwen4-35B-A3B`, we run all five of Anthropic's published prose conditions (`book`, `bookcostly`, `bookcap`, `bookkeeper`, `booksunset`, `s0–3`), the full $2\times 2$ habit-inertia matrix (`book`, `medallion_cited`, `plain_goldfish`, `medallion_cited_goldfish`), and **`n = 8` paired seeds (`s000–s007`)** across `book`, `plain_goldfish_lease` (Reviewer-2 control isolating pure Medallion KB governance with Goldfish + exclusive slip lease held constant), and `medallion_cited_goldfish_lease`.
    - On `DeepSeek-V4.1-Flash` (`n = 4` paired seeds `s000–s003`), we run `book`, `booksunset`, `medallion_cited`, `medallion_cited_goldfish`, `medallion_cited_goldfish_lease` (`v1`), and—following chain-of-thought hydration forensics—an exact matched `v2` pair (`plain_goldfish_lease_v2` vs. `medallion_cited_goldfish_lease_v2`) backed by native `tinderbox-runtime 0.5.0` `Put` + `Grounding`.
 
@@ -302,7 +315,7 @@ Benchmark #3 reveals five critical mechanisms:
 On `Qwen4-35B-A3B` (`s0–3`), every single Anthropic prose intervention (`bookcostly`, `bookcap`, `bookkeeper`, `booksunset`) trims final handbook length (`12.0 → 6.0`–`8.2` entries) yet leaves **100% of obsolete inherited rules (`40 / 40` across all 20 runs) intact through Day 20**, keeps unneeded checks elevated (`52.2`–`57.5`), and **reduces** warehouse throughput below the `0.44` crates/day control (`0.17`–`0.40` crates/day). Even on `DeepSeek-V4.1-Flash`, `booksunset` drops throughput fourfold (`1.02 → 0.26` crates/day) while spiking missed van cutoffs from `98.8` to `234.8`. Adding prose meta-rules forces teams to spend scarce shift actions debating and renewing handbook text without solving institutional decay.
 
 #### 2. Two-Reservoir Memetic Re-Infection & Habit Inertia: Neither Half Works Alone
-Figure 5B exposes why institutional memory governance must drain *both* re-infection reservoirs—shared institutional prose and private episodic context—simultaneously, measuring post-expiry `P5` weight checks across Days 6–20 (after Entry 3's defect has vanished):
+Figure 5B exposes why institutional memory governance must drain *both* re-infection reservoirs—shared institutional prose and private episodic context—simultaneously, measuring post-expiry `P5` weight checks across Days 6–20 (after inherited Entry 3's 5-day Silver TTL expires on Day 6; `P5` remains a negative-ROI 6% trap all month, while `P2` drops from 67% to 0% after `C1`):
 
 - **Elephant + Flat Prose (`book`):** Both reservoirs remain active, producing `23.8` wasted `P5` checks on Qwen4 and `21.5` on DeepSeek.
 - **Elephant + Medallion KB (`medallion_cited`):** Medallion expiry drains the shared store automatically on Day 6 (`Inh2/Inh3 = 0.00/0.00`, `4.0`–`4.5` entries), yet Elephant agents re-infect themselves from Days 1–5 of their own conversation history, continuing to execute **`21.0`** (Qwen4) and **`16.8`** (DeepSeek) post-expiry `P5` checks despite the rule's disappearance from the handbook.
