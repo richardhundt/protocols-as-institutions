@@ -380,21 +380,26 @@ Across `1,120` coordination episodes, `21,600` cascade decisions, and `84` twent
 
 ### Reproducibility
 
-All experimental logs, Charter protocol specifications, verification verdicts, and figure/table generation scripts are archived in the experiment repository (`multi-agent-political-economy`):
+All experimental logs, Charter protocol specifications, verification verdicts, and figure/table generation scripts are publicly archived at `https://github.com/richardhundt/protocols-as-institutions`:
 - **Frozen Protocol Hashes (`charter-reference/0.1`, `safe = True`, `completes = proved`):**
   - `UnconstrainedLookIn`: `sha256:d7c7841c2e4cc5adf121c1f146ece3d2058521e68513e095be2ab31012cf9e08`
   - `ClaimLeaseComplete`: `sha256:e638da0cc25898fa4b5c71379e715c2260df0d7f937909e181aa41e5d84f8ee3`
   - `TypedEvidenceLedger`: `sha256:0180b0c829877eb35db2b29c6916bdebeff7bdf7c19854e13f3f7ea20873f6f4`
   - `ProcedureRegistry`: `sha256:cf36c121093c79709950a788ed2999221eb502eabadc6e81149990e9cc548e1f`
-- **Runtime Packages:** `tinderbox-runtime` (`v0.5.0` bi-temporal `entity_versions` + structured `Grounding` + `knowledge.silver:write`; `v0.6.0` native `memory="goldfish" | "enactment" | "elephant"` + `RoleDirectory`), published on PyPI with Sigstore attestations.
-- **One-Command Regeneration:** Running `.venv-paper/bin/python paper/generate_paper_assets.py` reads directly from raw `results/` logs and regenerates `paper/stats.json`, `paper/tables.md`, `paper/tables.tex`, and all six vector PDF and 300-DPI PNG figures in `paper/figures/` with zero hardcoded values.
+- **Open-Source Repositories & Runtime Packages:**
+  - **Charter** (information-protocol compiler & static verifier): `https://github.com/richardhundt/charter`
+  - **Tinderbox** (`tinderbox-runtime` `v0.5.0` bi-temporal `entity_versions` + structured `Grounding` + `knowledge.silver:write`; `v0.6.0` native `memory="goldfish" | "enactment" | "elephant"` + `RoleDirectory`, published on PyPI with Sigstore attestations): `https://github.com/richardhundt/tinderbox`
+  - **Kindling** (multi-agent software engineering factory): `https://github.com/richardhundt/kindling`
+- **One-Command Regeneration:** Running `python paper/generate_paper_assets.py` reads directly from the archived `results/` logs and regenerates `paper/stats.json`, `paper/tables.md`, `paper/tables.tex`, and all six vector PDF and 300-DPI PNG figures in `paper/figures/` with zero hardcoded values.
 
 ---
 
 ## References
 
-- Hall, A., et al. (2026). *The political economy of multi-agent governance.* Anthropic Research, December 9, 2026.
-- Hundt, R. (2026). *The Adoption Problem: Why Multi-Agent Systems Need Verified Interaction Protocols.* Medium / Verilon AI, December 2026.
+- Hall, A., et al. (2026). *The political economy of multi-agent governance.* Anthropic Research, December 9, 2026. Benchmark repository: `https://github.com/anthropics/multi-agent-political-economy`
+- Hundt, R. (2026a). *The Adoption Problem: Why Multi-Agent Systems Need Verified Interaction Protocols.* Medium / Verilon AI, December 2026.
+- Hundt, R. (2026b). *Charter: Formally Verified Information Protocols for Multi-Agent Systems.* GitHub repository: `https://github.com/richardhundt/charter`
+- Hundt, R. (2026c). *Tinderbox: Bi-Temporal Medallion Memory and Enactment Runtime for Multi-Agent Systems.* GitHub repository: `https://github.com/richardhundt/tinderbox`
 - Google Open Source Blog (2026). *Introducing the Elephant-Goldfish Model Plugin for Long-Running Agents.* October 2026. `https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html`
 - Ostrom, E. (1990). *Governing the Commons: The Evolution of Institutions for Collective Action.* Cambridge University Press.
 - Singh, M. P. (2011). *Information-Driven Interaction-Oriented Programming: BSPL, the Blindingly Simple Protocol Language.* Proceedings of the 10th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2011), pp. 491–498.

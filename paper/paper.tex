@@ -569,7 +569,7 @@ Natural language excels at open-ended semantic judgment within a single agent tu
 Across 1,120 coordination episodes, 21,600 cascade decisions, and 84 twenty-day multi-agent warehouse simulations spanning three open-weight model families, we demonstrated that replacing English institutions with \textbf{Charter verified protocols}, a \textbf{zero-leak bi-temporal Tinderbox Medallion KB}, and \textbf{Goldfish per-shift context resets} closes all three institutional pathologies simultaneously---delivering 100.0\% exact-once coordination across homogeneous and mixed teams, exact Bayesian cascade optimality (12.5\%) on DeepSeek with $1.5\times$--$4.1\times$ latency savings, 0.0 post-expiry re-infection checks, and $3.7\times$--$5.2\times$ throughput gains (+61\% to +97\% from pure Medallion KB isolation alone).
 
 \subsection*{Reproducibility}
-All experimental logs, Charter protocol specifications, verification verdicts, and figure/table generation scripts are archived in the experiment repository (\code{multi-agent-political-economy}):
+All experimental logs, Charter protocol specifications, verification verdicts, and figure/table generation scripts are publicly archived at \url{https://github.com/richardhundt/protocols-as-institutions}:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Frozen Protocol Hashes (\code{charter-reference/0.1}, \code{safe = True}, \code{completes = proved}):}
   \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
@@ -578,16 +578,23 @@ All experimental logs, Charter protocol specifications, verification verdicts, a
     \item \code{TypedEvidenceLedger}: {\scriptsize\ttfamily sha256:0180b0c829877eb35db2b29c6916bdebeff7bdf7c19854e13f3f7ea20873f6f4}
     \item \code{ProcedureRegistry}: {\scriptsize\ttfamily sha256:cf36c121093c79709950a788ed2999221eb502eabadc6e81149990e9cc548e1f}
   \end{itemize}
-  \item \textbf{Runtime Packages:} \code{tinderbox-runtime} (\code{v0.5.0} bi-temporal \code{entity\_versions} + structured \code{Grounding} + \code{knowledge.silver:write}; \code{v0.6.0} native \code{memory="goldfish" | "enactment" | "elephant"} + \code{RoleDirectory}), published on PyPI with Sigstore attestations.
-  \item \textbf{One-Command Regeneration:} Running \code{.venv-paper/bin/python paper/generate\_paper\_assets.py} reads directly from raw \code{results/} logs and regenerates \code{paper/stats.json}, \code{paper/tables.md}, \code{paper/tables.tex}, and all six vector PDF and 300-DPI PNG figures in \code{paper/figures/} with zero hardcoded values.
+  \item \textbf{Open-Source Repositories \& Runtime Packages:}
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item \textbf{Charter} (information-protocol compiler \& static verifier): \url{https://github.com/richardhundt/charter}
+    \item \textbf{Tinderbox} (\code{tinderbox-runtime} \code{v0.5.0} bi-temporal \code{entity\_versions} + structured \code{Grounding} + \code{knowledge.silver:write}; \code{v0.6.0} native \code{memory="goldfish" | "enactment" | "elephant"} + \code{RoleDirectory}, published on PyPI with Sigstore attestations): \url{https://github.com/richardhundt/tinderbox}
+    \item \textbf{Kindling} (multi-agent software engineering factory): \url{https://github.com/richardhundt/kindling}
+  \end{itemize}
+  \item \textbf{One-Command Regeneration:} Running \code{python paper/generate\_paper\_assets.py} reads directly from the archived \code{results/} logs and regenerates \code{paper/stats.json}, \code{paper/tables.md}, \code{paper/tables.tex}, and all six vector PDF and 300-DPI PNG figures in \code{paper/figures/} with zero hardcoded values.
 \end{itemize}
 
 % ==============================================================================
 \section*{References}
 % ==============================================================================
 \begin{description}[leftmargin=1.5em,labelindent=0pt,itemsep=3pt,font=\normalfont]
-  \item Hall, A., et al.\ (2026). \emph{The political economy of multi-agent governance.} Anthropic Research, December 9, 2026.
-  \item Hundt, R.\ (2026). \emph{The Adoption Problem: Why Multi-Agent Systems Need Verified Interaction Protocols.} Medium / Verilon AI, December 2026.
+  \item Hall, A., et al.\ (2026). \emph{The political economy of multi-agent governance.} Anthropic Research, December 9, 2026. Benchmark repository: \url{https://github.com/anthropics/multi-agent-political-economy}
+  \item Hundt, R.\ (2026a). \emph{The Adoption Problem: Why Multi-Agent Systems Need Verified Interaction Protocols.} Medium / Verilon AI, December 2026.
+  \item Hundt, R.\ (2026b). \emph{Charter: Formally Verified Information Protocols for Multi-Agent Systems.} GitHub repository: \url{https://github.com/richardhundt/charter}
+  \item Hundt, R.\ (2026c). \emph{Tinderbox: Bi-Temporal Medallion Memory and Enactment Runtime for Multi-Agent Systems.} GitHub repository: \url{https://github.com/richardhundt/tinderbox}
   \item Google Open Source Blog (2026). \emph{Introducing the Elephant-Goldfish Model Plugin for Long-Running Agents.} October 2026. \url{https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html}
   \item Ostrom, E.\ (1990). \emph{Governing the Commons: The Evolution of Institutions for Collective Action.} Cambridge University Press.
   \item Singh, M.\ P.\ (2011). \emph{Information-Driven Interaction-Oriented Programming: BSPL, the Blindingly Simple Protocol Language.} Proceedings of the 10th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2011), pp.\ 491--498.

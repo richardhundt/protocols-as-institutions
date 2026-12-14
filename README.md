@@ -4,7 +4,8 @@ Companion paper, formally verified Charter protocol runners, bi-temporal Tinderb
 
 > **A Language Other Than English: Verified Protocols as Multi-Agent Institutions**  
 > Richard Hundt (Independent Research / Verilon AI, December 2026)  
-> 📄 **[Read the PDF (`paper/paper.pdf`)](paper/paper.pdf)** · 📝 **[Markdown Manuscript (`paper/manuscript.md`)](paper/manuscript.md)** · 📊 **[Verified Tables (`paper/tables.md`)](paper/tables.md)**
+> 📄 **[Read the PDF (`paper/paper.pdf`)](paper/paper.pdf)** · 📝 **[Markdown Manuscript (`paper/manuscript.md`)](paper/manuscript.md)** · 📊 **[Verified Tables (`paper/tables.md`)](paper/tables.md)**  
+> 🔧 **Core Runtime Repos:** [Charter](https://github.com/richardhundt/charter) · [Tinderbox](https://github.com/richardhundt/tinderbox) · [Kindling](https://github.com/richardhundt/kindling)
 
 ![Architectural Synthesis](paper/figures/fig1_architecture.png)
 
